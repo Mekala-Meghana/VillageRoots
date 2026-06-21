@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Village Roots — Premium Cold-Pressed Sunflower Oil</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sun: #E8930A;
+  --sun-deep: #B86E00;
+  --sun-light: #FFF3DC;
+  --sun-pale: #FFFAF0;
+  --soil: #3B2507;
+  --soil-mid: #6B4216;
+  --soil-light: #A0693A;
+  --leaf: #3A6B2A;
+  --leaf-light: #EAF5E6;
+  --cream: #F9F3E8;
+  --white: #FFFFFF;
+  --border: #E5D9C5;
+  --muted: #7A6044;
+  --text: #2A1A05;
+  --danger: #C0392B;
+  --danger-bg: #FDECEA;
+  --success: #1E7E45;
+  --success-bg: #E6F7ED;
+  --shadow: rgba(59,37,7,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
+.hidden{display:none!important;}
+
+/* ── NAV ── */
+nav{
+  background:var(--soil);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;height:60px;
+  position:sticky;top:0;z-index:500;
+  box-shadow:0 2px 12px rgba(0,0,0,0.3);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.brand-logo{width:38px;height:38px;background:var(--sun);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;color:var(--soil);font-family:'Playfair Display',serif;}
+.brand-name{font-family:'Playfair Display',serif;color:var(--sun-light);font-size:1.15rem;font-weight:700;letter-spacing:0.5px;line-height:1.1;}
+.brand-name small{display:block;font-size:0.6rem;font-family:'DM Sans',sans-serif;color:#C9A96E;letter-spacing:2px;text-transform:uppercase;font-weight:400;}
+.nav-right{display:flex;align-items:center;gap:0.8rem;}
+.nav-link{color:#C9A96E;text-decoration:none;font-size:0.82rem;font-weight:500;cursor:pointer;padding:4px 8px;border-radius:4px;transition:color 0.2s;}
+.nav-link:hover{color:var(--sun-light);}
+.cart-btn{background:var(--sun);color:var(--soil);border:none;padding:7px 14px;border-radius:20px;font-size:0.82rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.cart-btn:hover{background:#F5A824;transform:scale(1.03);}
+.cart-count{background:var(--soil);color:var(--sun);border-radius:50%;width:18px;height:18px;display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;}
+
+/* ── PAGES ── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ── HERO ── */
+.hero{
+  background: linear-gradient(160deg, #2C1A04 0%, #5C3A12 40%, #8B6020 100%);
+  min-height:88vh;display:flex;align-items:center;justify-content:center;
+  padding:3rem 1.5rem;position:relative;overflow:hidden;
+}
+.hero-sunburst{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle, rgba(232,147,10,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+  max-width:1000px;width:100%;position:relative;z-index:1;
+}
+.hero-left{}
+.hero-badge{display:inline-block;background:var(--sun);color:var(--soil);font-size:0.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.2rem;}
+.hero h1{font-family:'Playfair Display',serif;font-size:3.2rem;color:var(--sun-light);line-height:1.15;margin-bottom:0.8rem;}
+.hero h1 em{font-style:italic;color:var(--sun);}
+.hero-desc{color:#C9A96E;line-height:1.75;font-size:0.95rem;margin-bottom:1.5rem;max-width:420px;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2rem;}
+.htag{background:rgba(232,147,10,0.15);border:1px solid rgba(232,147,10,0.3);color:var(--sun);font-size:0.72rem;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:0.5px;}
+.hero-price-box{background:rgba(255,255,255,0.06);border:1px solid rgba(232,147,10,0.25);border-radius:14px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;display:inline-block;}
+.price-row{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;}
+.price-base{font-size:2.2rem;font-weight:700;color:var(--sun-light);}
+.price-sub{font-size:0.78rem;color:#C9A96E;}
+.price-gst{font-size:0.82rem;color:var(--sun);font-weight:600;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-buy{background:var(--sun);color:var(--soil);border:none;padding:0.85rem 2rem;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.3px;}
+.btn-buy:hover{background:#F5A824;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,147,10,0.35);}
+.btn-ghost{background:transparent;color:var(--sun-light);border:1.5px solid rgba(232,147,10,0.4);padding:0.85rem 1.5rem;border-radius:10px;font-size:0.9rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--sun);color:var(--sun);}
+.hero-right{display:flex;justify-content:center;}
+.bottle-visual{
+  width:260px;height:340px;
+  background:linear-gradient(180deg,rgba(232,147,10,0.2) 0%,rgba(184,110,0,0.1) 100%);
+  border:1px solid rgba(232,147,10,0.2);
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10rem;
+  position:relative;
+}
+.bottle-glow{
+  position:absolute;inset:0;border-radius:20px;
+  background:radial-gradient(circle at 50% 40%,rgba(232,147,10,0.12),transparent);
+}
+.vr-label{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--soil);border:1px solid var(--sun);border-radius:8px;
+  padding:6px 14px;text-align:center;white-space:nowrap;
+}
+.vr-label strong{display:block;font-size:0.75rem;color:var(--sun);font-weight:700;letter-spacing:1px;}
+.vr-label span{font-size:0.62rem;color:#C9A96E;letter-spacing:0.5px;}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--soil-mid);padding:0.9rem 1.5rem;display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;}
+.ti{display:flex;align-items:center;gap:8px;font-size:0.8rem;font-weight:600;color:var(--sun-light);}
+.ti-icon{font-size:1.1rem;}
+
+/* ── FEATURES SECTION ── */
+.section{padding:3.5rem 1.5rem;max-width:1000px;margin:0 auto;}
+.sec-label{font-size:0.7rem;font-weight:700;color:var(--sun);letter-spacing:3px;text-transform:uppercase;margin-bottom:0.5rem;}
+.sec-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--soil);margin-bottom:0.5rem;}
+.sec-sub{color:var(--muted);font-size:0.92rem;line-height:1.6;margin-bottom:2rem;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;}
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:transform 0.2s,box-shadow 0.2s;}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow);}
+.feat-icon{font-size:2rem;margin-bottom:0.8rem;}
+.feat-title{font-weight:700;font-size:0.92rem;color:var(--soil);margin-bottom:4px;}
+.feat-desc{font-size:0.8rem;color:var(--muted);line-height:1.55;}
+
+/* ── CART SIDEBAR ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:600;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.overlay.open{opacity:1;pointer-events:all;}
+.cart-sidebar{position:fixed;right:-440px;top:0;width:420px;max-width:96vw;height:100%;background:var(--white);z-index:700;transition:right 0.35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-6px 0 32px rgba(0,0,0,0.2);}
+.cart-sidebar.open{right:0;}
+.cs-head{padding:1.2rem 1.5rem;background:var(--soil);display:flex;align-items:center;justify-content:space-between;}
+.cs-head h3{font-family:'Playfair Display',serif;color:var(--sun-light);font-size:1.1rem;}
+.cs-close{background:none;border:none;color:#C9A96E;font-size:1.4rem;cursor:pointer;line-height:1;transition:color 0.2s;}
+.cs-close:hover{color:#fff;}
+.cs-body{flex:1;overflow-y:auto;padding:1rem;}
+.cs-empty{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.cs-empty .e-icon{font-size:3.5rem;margin-bottom:1rem;}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);align-items:center;}
+.ci-emoji{font-size:2.2rem;flex-shrink:0;background:var(--sun-pale);width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:10px;}
+.ci-info{flex:1;}
+.ci-name{font-weight:700;font-size:0.88rem;color:var(--soil);}
+.ci-sub{font-size:0.75rem;color:var(--muted);margin-top:2px;}
+.ci-controls{display:flex;align-items:center;gap:7px;margin-top:7px;}
+.qty-btn{background:var(--cream);border:1px solid var(--border);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:0.9rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--soil);transition:background 0.2s;}
+.qty-btn:hover{background:var(--border);}
+.qty-num{font-weight:700;font-size:0.88rem;min-width:18px;text-align:center;color:var(--soil);}
+.ci-remove{background:none;border:none;cursor:pointer;color:var(--danger);font-size:0.85rem;margin-left:4px;padding:2px 6px;border-radius:4px;}
+.ci-remove:hover{background:var(--danger-bg);}
+.ci-price{font-weight:700;color:var(--sun-deep);font-size:0.95rem;white-space:nowrap;}
+.cs-foot{padding:1.3rem 1.5rem;border-top:1px solid var(--border);background:var(--sun-pale);}
+.cs-row{display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:5px;}
+.cs-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;color:var(--soil);margin:10px 0;}
+.cs-note{font-size:0.72rem;color:var(--muted);margin-bottom:10px;text-align:right;}
+.btn-checkout{width:100%;background:var(--soil);color:#fff;border:none;padding:0.95rem;border-radius:10px;font-size:0.98rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;letter-spacing:0.3px;}
+.btn-checkout:hover{background:var(--soil-mid);}
+
+/* ── CHECKOUT ── */
+.checkout-wrap{max-width:680px;margin:2.5rem auto;padding:0 1.2rem;}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--sun-deep);font-weight:600;font-size:0.88rem;cursor:pointer;border:none;background:none;margin-bottom:1.5rem;font-family:'DM Sans',sans-serif;padding:0;}
+.back-link:hover{color:var(--soil);}
+.co-title{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--soil);margin-bottom:0.3rem;}
+.co-sub{color:var(--muted);font-size:0.88rem;margin-bottom:1.8rem;}
+.co-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.6rem;margin-bottom:1.2rem;}
+.co-card h3{font-size:0.9rem;font-weight:700;color:var(--soil);border-bottom:1px solid var(--border);padding-bottom:0.8rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem;margin-bottom:0.9rem;}
+.form-grid.full{grid-template-columns:1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;}
+.fg input,.fg select,.fg textarea{padding:0.65rem 0.9rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.9rem;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--sun);background:#fff;}
+.fg textarea{resize:vertical;min-height:70px;}
+.order-mini{background:var(--sun-light);border:1px solid #F0D090;border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:1.2rem;}
+.om-row{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--soil-mid);margin-bottom:5px;}
+.om-divider{border:none;border-top:1px solid #E0C070;margin:8px 0;}
+.om-total{display:flex;justify-content:space-between;font-size:1rem;font-weight:700;color:var(--soil);}
+.form-error{background:var(--danger-bg);color:var(--danger);border:1px solid #F5B7B1;border-radius:8px;padding:0.7rem 1rem;font-size:0.82rem;margin-bottom:1rem;}
+.btn-place{width:100%;background:var(--sun);color:var(--soil);border:none;padding:1.05rem;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;letter-spacing:0.5px;}
+.btn-place:hover{background:#F5A824;transform:translateY(-1px);}
+.btn-place:disabled{background:#ccc;color:#888;cursor:not-allowed;transform:none;}
+
+/* ── SUCCESS ── */
+.success-wrap{max-width:560px;margin:4rem auto;padding:2rem 1.2rem;text-align:center;}
+.suc-icon{font-size:4rem;margin-bottom:1rem;display:block;}
+.suc-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--leaf);margin-bottom:0.8rem;}
+.suc-msg{color:var(--muted);font-size:0.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.oid-box{background:var(--success-bg);border:2px solid var(--leaf);border-radius:12px;padding:1.2rem;margin-bottom:1.5rem;}
+.oid-label{font-size:0.72rem;font-weight:700;color:var(--leaf);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.oid-val{font-size:1.8rem;font-weight:700;color:var(--leaf);font-family:monospace;}
+.suc-steps{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:left;margin-bottom:1.5rem;}
+.suc-steps h4{font-size:0.82rem;font-weight:700;color:var(--soil);margin-bottom:0.8rem;}
+.suc-step{display:flex;align-items:flex-start;gap:10px;font-size:0.82rem;color:var(--muted);margin-bottom:6px;line-height:1.5;}
+.suc-step .dot{width:6px;height:6px;background:var(--sun);border-radius:50%;margin-top:6px;flex-shrink:0;}
+.notif-info{background:#EEF6FF;border:1px solid #B3D4F0;border-radius:8px;padding:0.8rem 1rem;font-size:0.78rem;color:#1A5276;margin-bottom:1.5rem;line-height:1.6;}
+
+/* ── TRACK ORDER ── */
+.track-wrap{max-width:580px;margin:3rem auto;padding:0 1.2rem;}
+.track-input-box{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.track-input-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--soil);margin-bottom:0.4rem;}
+.track-input-box p{font-size:0.83rem;color:var(--muted);margin-bottom:1.2rem;}
+.track-row{display:flex;gap:0.8rem;}
+.track-row input{flex:1;padding:0.7rem 1rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.92rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);}
+.track-row input:focus{border-color:var(--sun);background:#fff;}
+.btn-track{background:var(--sun);color:var(--soil);border:none;padding:0.7rem 1.4rem;border-radius:8px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.88rem;white-space:nowrap;}
+.btn-track:hover{background:#F5A824;}
+.track-result{margin-top:1.5rem;}
+.track-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;}
+.tc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.tc-id{font-size:0.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.tc-name{font-size:1rem;font-weight:700;color:var(--soil);}
+.tc-total{font-size:1.1rem;font-weight:700;color:var(--sun-deep);}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;}
+.s-new{background:#EEF6FF;color:#1A5276;}
+.s-processing{background:#FFF3CD;color:#92400E;}
+.s-shipped{background:#E8F5EE;color:#155724;}
+.s-delivered{background:#E6F7ED;color:var(--success);}
+.s-cancelled{background:var(--danger-bg);color:var(--danger);}
+.track-timeline{margin-top:1.2rem;}
+.tl-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;}
+.tl-dot-col{display:flex;flex-direction:column;align-items:center;width:20px;}
+.tl-dot{width:14px;height:14px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background 0.3s;}
+.tl-dot.done{background:var(--leaf);}
+.tl-dot.active{background:var(--sun);box-shadow:0 0 0 3px rgba(232,147,10,0.25);}
+.tl-line{width:2px;flex:1;background:var(--border);min-height:24px;margin-top:3px;}
+.tl-line.done{background:var(--leaf);}
+.tl-content{flex:1;padding-bottom:4px;}
+.tl-label{font-size:0.85rem;font-weight:600;color:var(--soil);}
+.tl-label.muted{color:var(--muted);font-weight:400;}
+.tl-date{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.track-items{background:var(--sun-pale);border-radius:8px;padding:0.9rem;margin-top:1rem;font-size:0.82rem;color:var(--muted);}
+.track-items strong{color:var(--soil);display:block;margin-bottom:4px;font-size:0.8rem;}
+.track-error{background:var(--danger-bg);color:var(--danger);border-radius:8px;padding:0.8rem 1rem;font-size:0.83rem;margin-top:1rem;}
+
+/* ── CHAT ── */
+.chat-fab{
+  position:fixed;bottom:24px;right:24px;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--sun);color:var(--soil);
+  border:none;font-size:1.6rem;
+  cursor:pointer;z-index:900;
+  box-shadow:0 4px 20px rgba(232,147,10,0.45);
+  transition:all 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.chat-fab:hover{transform:scale(1.1);}
+.chat-panel{
+  position:fixed;bottom:90px;right:24px;
+  width:340px;max-width:calc(100vw - 32px);
+  height:450px;background:var(--white);
+  border-radius:18px;z-index:900;
+  box-shadow:0 8px 40px rgba(0,0,0,0.18);
+  display:flex;flex-direction:column;
+  border:1px solid var(--border);
+  transition:all 0.3s cubic-bezier(.4,0,.2,1);
+  transform-origin:bottom right;
+  transform:scale(0.85);opacity:0;pointer-events:none;
+}
+.chat-panel.open{transform:scale(1);opacity:1;pointer-events:all;}
+.chat-head{background:var(--soil);padding:1rem 1.2rem;border-radius:18px 18px 0 0;display:flex;align-items:center;gap:10px;justify-content:space-between;}
+.chat-head-left{display:flex;align-items:center;gap:10px;}
+.chat-avatar{width:36px;height:36px;background:var(--sun);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.chat-head-info{color:var(--sun-light);}
+.chat-head-info strong{display:block;font-size:0.88rem;font-weight:700;}
+.chat-head-info span{font-size:0.7rem;color:#C9A96E;}
+.chat-close{background:none;border:none;color:#C9A96E;cursor:pointer;font-size:1.1rem;}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:82%;padding:0.65rem 0.9rem;border-radius:14px;font-size:0.83rem;line-height:1.5;}
+.msg.bot{background:var(--cream);color:var(--text);border-bottom-left-radius:4px;align-self:flex-start;}
+.msg.user{background:var(--sun);color:var(--soil);border-bottom-right-radius:4px;align-self:flex-end;font-weight:600;}
+.chat-quick{padding:0.5rem 0.8rem;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--border);}
+.qb{background:var(--cream);border:1px solid var(--border);color:var(--soil);padding:4px 10px;border-radius:14px;font-size:0.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;transition:background 0.15s;}
+.qb:hover{background:var(--sun-light);}
+.chat-input-row{padding:0.7rem;border-top:1px solid var(--border);display:flex;gap:8px;}
+.chat-input-row input{flex:1;padding:0.55rem 0.8rem;border:1.5px solid var(--border);border-radius:20px;font-size:0.82rem;font-family:'DM Sans',sans-serif;outline:none;}
+.chat-input-row input:focus{border-color:var(--sun);}
+.chat-send{background:var(--sun);color:var(--soil);border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.chat-send:hover{background:#F5A824;}
+
+/* ── ADMIN LOGIN ── */
+.admin-login-wrap{max-width:380px;margin:5rem auto;padding:0 1.2rem;}
+.admin-login-wrap .lock{font-size:2.8rem;text-align:center;margin-bottom:1rem;}
+.admin-login-wrap h2{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--soil);text-align:center;margin-bottom:1.5rem;}
+.al-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.8rem;}
+.al-note{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:1rem;}
+.btn-login{width:100%;background:var(--soil);color:#fff;border:none;padding:0.9rem;border-radius:8px;font-size:0.95rem;font-weight:700;cursor:pointer;margin-top:0.8rem;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+.btn-login:hover{background:var(--soil-mid);}
+.al-error{background:var(--danger-bg);color:var(--danger);border:1px solid #F5B7B1;border-radius:8px;padding:0.6rem 1rem;font-size:0.8rem;margin-top:0.8rem;text-align:center;}
+
+/* ── ADMIN PANEL ── */
+.admin-wrap{padding:1.5rem;max-width:1100px;margin:0 auto;}
+.admin-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;}
+.admin-topbar h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--soil);}
+.admin-actions{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.btn-csv{background:var(--leaf);color:#fff;border:none;padding:0.5rem 1.1rem;border-radius:6px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-csv:hover{background:#2D5522;}
+.btn-logout{background:var(--danger);color:#fff;border:none;padding:0.5rem 1.1rem;border-radius:6px;font-size:0.82rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-logout:hover{background:#A93226;}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.st-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.3rem;}
+.st-label{font-size:0.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.st-val{font-size:1.9rem;font-weight:700;color:var(--soil);}
+.st-val.sun{color:var(--sun-deep);}
+.st-val.leaf{color:var(--leaf);}
+.st-val.danger{color:var(--danger);}
+.admin-table-wrap{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.at-header{padding:1rem 1.3rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.8rem;}
+.at-header h3{font-size:0.95rem;font-weight:700;color:var(--soil);}
+.at-controls{display:flex;gap:0.7rem;flex-wrap:wrap;align-items:center;}
+.filter-sel{padding:0.4rem 0.7rem;border:1.5px solid var(--border);border-radius:6px;font-size:0.8rem;background:var(--cream);color:var(--text);outline:none;font-family:'DM Sans',sans-serif;}
+.search-inp{padding:0.4rem 0.8rem;border:1.5px solid var(--border);border-radius:6px;font-size:0.8rem;background:var(--cream);color:var(--text);outline:none;font-family:'DM Sans',sans-serif;width:160px;}
+.search-inp:focus{border-color:var(--sun);}
+.tbl-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:0.82rem;}
+th{background:var(--cream);padding:0.7rem 0.9rem;text-align:left;font-weight:700;color:var(--muted);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.8px;border-bottom:1px solid var(--border);white-space:nowrap;}
+td{padding:0.85rem 0.9rem;border-bottom:1px solid var(--border);color:var(--text);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#FDFAF5;}
+.status-sel{padding:3px 7px;border:1px solid var(--border);border-radius:6px;font-size:0.75rem;background:#fff;cursor:pointer;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:600;}
+.no-data{text-align:center;padding:3rem;color:var(--muted);}
+.td-items{font-size:0.75rem;color:var(--muted);}
+.td-addr{font-size:0.75rem;color:var(--muted);max-width:180px;}
+.view-btn{background:var(--sun-light);border:1px solid #F0D090;color:var(--soil-mid);padding:2px 8px;border-radius:5px;font-size:0.72rem;cursor:pointer;font-weight:600;font-family:'DM Sans',sans-serif;}
+.view-btn:hover{background:var(--sun-light);}
+
+/* ── ORDER DETAIL MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:800;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal-box{background:var(--white);border-radius:16px;padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);}
+.modal-close:hover{color:var(--soil);}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--soil);margin-bottom:1.2rem;}
+.od-row{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.83rem;}
+.od-row:last-child{border-bottom:none;}
+.od-key{color:var(--muted);font-weight:600;min-width:110px;}
+.od-val{color:var(--soil);text-align:right;flex:1;}
+
+/* ── FOOTER ── */
+footer{background:var(--soil);color:#A07848;padding:2rem 1.5rem;text-align:center;margin-top:4rem;}
+footer strong{color:var(--sun-light);}
+footer a{color:var(--sun);text-decoration:none;}
+
+@media(max-width:700px){
+  .hero-content{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero h1{font-size:2.4rem;}
+  .form-grid{grid-template-columns:1fr;}
+  .nav-link{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="brand" onclick="showPage('home')" style="cursor:pointer;">
+    <div class="brand-logo">VR</div>
+    <div class="brand-name">Village Roots<small>Premium Cold-Pressed Oils</small></div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-link" onclick="showPage('track')">Track Order</span>
+    <span class="nav-link" onclick="showPage('admin-login')">Admin</span>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- OVERLAY + CART SIDEBAR -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+  <div class="cs-head">
+    <h3>Your Cart</h3>
+    <button class="cs-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cs-body" id="cart-body"></div>
+  <div id="cart-foot"></div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal-bg hidden" id="order-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Order Details</h3>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- ====== HOME PAGE ====== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-sunburst"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">Available Now · Free Home Delivery</div>
+        <h1>Village Roots<br><em>Sunflower Oil</em></h1>
+        <p class="hero-desc">Premium cold-pressed sunflower oil — 1 litre of pure, unrefined goodness. No preservatives, no chemicals. Just seeds pressed the old way.</p>
+        <div class="hero-tags">
+          <span class="htag">🌻 1 Litre</span>
+          <span class="htag">❄️ Cold-Pressed</span>
+          <span class="htag">🚫 No Preservatives</span>
+          <span class="htag">🏠 COD Available</span>
+        </div>
+        <div class="hero-price-box">
+          <div class="price-row">
+            <span class="price-base">₹570</span>
+            <span class="price-sub">+ 5% GST</span>
+          </div>
+          <div class="price-gst">Total payable: ₹600</div>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-buy" onclick="addToCart()">🛒 Add to Cart — ₹600</button>
+          <button class="btn-ghost" onclick="showPage('track')">Track Order</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="bottle-visual">
+          <div class="bottle-glow"></div>
+          🍶
+          <div class="vr-label">
+            <strong>VILLAGE ROOTS</strong>
+            <span>Cold-Pressed Sunflower Oil · 1L</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="ti"><span class="ti-icon">🌿</span> No preservatives</div>
+    <div class="ti"><span class="ti-icon">🏺</span> Cold-pressed</div>
+    <div class="ti"><span class="ti-icon">🚚</span> Free home delivery</div>
+    <div class="ti"><span class="ti-icon">💵</span> COD available</div>
+    <div class="ti"><span class="ti-icon">📞</span> 9959601062</div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Why Village Roots</div>
+    <div class="sec-title">Pressed Pure. Delivered Fresh.</div>
+    <div class="sec-sub">Every bottle is pressed fresh in small batches — no middlemen, no refineries.</div>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-icon">❄️</div><div class="feat-title">Cold-Pressed</div><div class="feat-desc">Extracted at low temperature to retain all nutrients, vitamins, and natural flavour.</div></div>
+      <div class="feat-card"><div class="feat-icon">🚫</div><div class="feat-title">No Preservatives</div><div class="feat-desc">Pure oil with nothing added. No chemicals, no artificial agents — just the oil.</div></div>
+      <div class="feat-card"><div class="feat-icon">🌻</div><div class="feat-title">Village Seeds</div><div class="feat-desc">Sourced from trusted local sunflower farmers. Traceable from seed to bottle.</div></div>
+      <div class="feat-card"><div class="feat-icon">🏠</div><div class="feat-title">Home Delivery</div><div class="feat-desc">Free delivery across Telangana. Cash on delivery available for all orders.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CHECKOUT PAGE ====== -->
+<div id="page-checkout" class="page">
+  <div class="checkout-wrap">
+    <button class="back-link" onclick="showPage('home')">← Back to shop</button>
+    <div class="co-title">Complete Your Order</div>
+    <div class="co-sub">Enter your details — we'll call to confirm delivery.</div>
+    <div class="order-mini" id="co-summary"></div>
+    <div class="co-card">
+      <h3>📦 Delivery Details</h3>
+      <div class="form-grid">
+        <div class="fg"><label>First Name *</label><input id="f-fname" placeholder="Ravi"></div>
+        <div class="fg"><label>Last Name *</label><input id="f-lname" placeholder="Kumar"></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Phone Number *</label><input id="f-phone" type="tel" placeholder="+91 98765 43210"></div>
+        <div class="fg"><label>WhatsApp Number</label><input id="f-wa" type="tel" placeholder="Same as phone"></div>
+      </div>
+      <div class="form-grid full">
+        <div class="fg"><label>Email Address</label><input id="f-email" type="email" placeholder="ravi@email.com"></div>
+      </div>
+      <div class="form-grid full">
+        <div class="fg"><label>Street Address *</label><input id="f-addr" placeholder="House No, Street, Area"></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>City *</label><input id="f-city" placeholder="Hyderabad"></div>
+        <div class="fg"><label>State *</label><input id="f-state" placeholder="Telangana" value="Telangana"></div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>PIN Code *</label><input id="f-pin" placeholder="500001" maxlength="6"></div>
+        <div class="fg"><label>Quantity *</label>
+          <select id="f-qty" onchange="updateCoSummary()">
+            <option value="1">1 Bottle — ₹600</option>
+            <option value="2">2 Bottles — ₹1,200</option>
+            <option value="3">3 Bottles — ₹1,800</option>
+            <option value="5">5 Bottles — ₹3,000</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Payment Method *</label>
+          <select id="f-pay">
+            <option value="">Select...</option>
+            <option value="COD">Cash on Delivery</option>
+            <option value="UPI">UPI Transfer</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div class="fg"><label>Best Time to Call</label>
+          <select id="f-time">
+            <option value="Anytime">Anytime</option>
+            <option value="Morning (9-12)">Morning 9–12</option>
+            <option value="Afternoon (12-4)">Afternoon 12–4</option>
+            <option value="Evening (4-8)">Evening 4–8</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid full">
+        <div class="fg"><label>Special Instructions</label><textarea id="f-notes" placeholder="Leave at gate, call before delivery..."></textarea></div>
+      </div>
+    </div>
+    <div id="co-error" class="form-error hidden"></div>
+    <button class="btn-place" id="place-btn" onclick="placeOrder()">🌻 Place Order — ₹<span id="place-total">600</span></button>
+  </div>
+</div>
+
+<!-- ====== SUCCESS PAGE ====== -->
+<div id="page-success" class="page">
+  <div class="success-wrap">
+    <span class="suc-icon">🎉</span>
+    <div class="suc-title">Order Placed!</div>
+    <div class="suc-msg">Your Village Roots Sunflower Oil is being packed and will be on its way soon. Thank you for choosing pure, cold-pressed goodness!</div>
+    <div class="oid-box">
+      <div class="oid-label">Your Order ID</div>
+      <div class="oid-val" id="suc-oid">#VR-00001</div>
+    </div>
+    <div class="notif-info" id="suc-notif-msg"></div>
+    <div class="suc-steps">
+      <h4>What happens next</h4>
+      <div class="suc-step"><span class="dot"></span><span>We'll call you within 2 hours to confirm your order and delivery time.</span></div>
+      <div class="suc-step"><span class="dot"></span><span>Your oil will be packed fresh on the day of dispatch.</span></div>
+      <div class="suc-step"><span class="dot"></span><span>Delivery in 1–3 business days depending on your location.</span></div>
+      <div class="suc-step"><span class="dot"></span><span>Use your Order ID above to track your order anytime.</span></div>
+    </div>
+    <button class="btn-buy" onclick="showPage('home')">Continue Shopping</button>
+    &nbsp;
+    <button class="btn-ghost" onclick="showPage('track')" style="margin-top:0.8rem;">Track This Order</button>
+  </div>
+</div>
+
+<!-- ====== TRACK ORDER PAGE ====== -->
+<div id="page-track" class="page">
+  <div class="track-wrap">
+    <button class="back-link" onclick="showPage('home')">← Back to shop</button>
+    <div class="sec-label">Live Tracking</div>
+    <div class="sec-title" style="margin-bottom:1.5rem;">Track Your Order</div>
+    <div class="track-input-box">
+      <h3>Enter Your Order ID</h3>
+      <p>Find your Order ID in the confirmation message sent to your phone/email.</p>
+      <div class="track-row">
+        <input id="track-inp" placeholder="e.g. VR-00001" onkeydown="if(event.key==='Enter')trackOrder()">
+        <button class="btn-track" onclick="trackOrder()">Track →</button>
+      </div>
+      <div id="track-result"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ADMIN LOGIN ====== -->
+<div id="page-admin-login" class="page">
+  <div class="admin-login-wrap">
+    <div class="lock">🔐</div>
+    <h2>Admin Login</h2>
+    <div class="al-card">
+      <div class="fg" style="margin-bottom:0.9rem"><label>Username</label><input id="al-user" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fg"><label>Password</label><input id="al-pass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn-login" onclick="doLogin()">Login to Dashboard</button>
+      <div id="al-err" class="al-error hidden"></div>
+    </div>
+    <div class="al-note">Credentials: admin / villageRoots@2024</div>
+  </div>
+</div>
+
+<!-- ====== ADMIN PANEL ====== -->
+<div id="page-admin" class="page">
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <h2>🌻 Village Roots — Orders</h2>
+      <div class="admin-actions">
+        <button class="btn-csv" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn-logout" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div class="stats-row" id="admin-stats"></div>
+    <div class="admin-table-wrap">
+      <div class="at-header">
+        <h3>All Orders</h3>
+        <div class="at-controls">
+          <input class="search-inp" id="admin-search" placeholder="Search name / phone…" oninput="renderTable()">
+          <select class="filter-sel" id="admin-filter" onchange="renderTable()">
+            <option value="all">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Name</th><th>Phone</th><th>WhatsApp</th><th>Email</th><th>Items</th><th>Qty</th><th>Total</th><th>Payment</th><th>City / PIN</th><th>Address</th><th>Date</th><th>Status</th><th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+        <div id="admin-nodata" class="no-data hidden">No orders found.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" id="chat-fab" onclick="toggleChat()" title="Need help?">💬</button>
+<div class="chat-panel" id="chat-panel">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div class="chat-avatar">🌻</div>
+      <div class="chat-head-info"><strong>Village Roots Support</strong><span>Typically replies instantly</span></div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-msgs"></div>
+  <div class="chat-quick" id="chat-quick"></div>
+  <div class="chat-input-row">
+    <input id="chat-inp" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<footer>
+  <strong>Village Roots</strong> — Premium Cold-Pressed Sunflower Oil &nbsp;|&nbsp;
+  📞 <a href="tel:9959601062">9959601062</a> &nbsp;|&nbsp;
+  🚚 Free Home Delivery &nbsp;|&nbsp; COD Available<br>
+  <small style="opacity:0.6;font-size:0.72rem;">FSSAI certified · No preservatives · Cold-pressed in small batches</small>
+</footer>
+
+<script>
+// ============ CART STATE ============
+let cart = {qty: 0};
+const PRICE_BASE = 570;
+const GST_RATE = 0.05;
+const PRICE_TOTAL = 600; // 570 + 5% GST rounded to 600
+
+function cartTotal(qty) { return PRICE_TOTAL * qty; }
+
+function addToCart() {
+  cart.qty = 1;
+  updateCartUI();
+  openCart();
+}
+
+function setCartQty(n) {
+  cart.qty = Math.max(0, n);
+  if (cart.qty === 0) cart.qty = 0;
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.qty;
+  document.getElementById('cart-count').textContent = count;
+  const body = document.getElementById('cart-body');
+  const foot = document.getElementById('cart-foot');
+
+  if (count === 0) {
+    body.innerHTML = `<div class="cs-empty"><div class="e-icon">🌻</div><p style="font-size:0.88rem;color:var(--muted)">Your cart is empty.<br>Add Village Roots Sunflower Oil!</p></div>`;
+    foot.innerHTML = '';
+    return;
+  }
+  body.innerHTML = `
+    <div class="cart-item">
+      <div class="ci-emoji">🍶</div>
+      <div class="ci-info">
+        <div class="ci-name">Village Roots Sunflower Oil</div>
+        <div class="ci-sub">Cold-Pressed · 1 Litre · No Preservatives</div>
+        <div class="ci-controls">
+          <button class="qty-btn" onclick="setCartQty(${count-1})">−</button>
+          <span class="qty-num">${count}</span>
+          <button class="qty-btn" onclick="setCartQty(${count+1})">+</button>
+          <button class="ci-remove" onclick="setCartQty(0)">🗑 Remove</button>
+        </div>
+      </div>
+      <div class="ci-price">₹${cartTotal(count)}</div>
+    </div>`;
+  const base = PRICE_BASE * count;
+  const gst = Math.round((PRICE_TOTAL - PRICE_BASE) * count);
+  foot.innerHTML = `
+    <div class="cs-foot">
+      <div class="cs-row"><span>Subtotal (${count} bottle${count>1?'s':''})</span><span>₹${base}</span></div>
+      <div class="cs-row"><span>GST (5%)</span><span>₹${gst}</span></div>
+      <div class="cs-row"><span>Delivery</span><span style="color:var(--leaf);font-weight:700;">FREE</span></div>
+      <div class="cs-total"><span>Total Payable</span><span>₹${cartTotal(count)}</span></div>
+      <div class="cs-note">COD available · Pay on delivery</div>
+      <button class="btn-checkout" onclick="goCheckout()">Proceed to Checkout →</button>
+    </div>`;
+}
+
+function openCart() { document.getElementById('cart-sidebar').classList.add('open'); document.getElementById('overlay').classList.add('open'); }
+function closeCart() { document.getElementById('cart-sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
+
+// ============ CHECKOUT ============
+function goCheckout() {
+  if (cart.qty === 0) return;
+  closeCart();
+  document.getElementById('f-qty').value = cart.qty;
+  updateCoSummary();
+  showPage('checkout');
+}
+
+function updateCoSummary() {
+  const qty = parseInt(document.getElementById('f-qty').value) || 1;
+  const total = cartTotal(qty);
+  const base = PRICE_BASE * qty;
+  const gst = total - base;
+  document.getElementById('co-summary').innerHTML = `
+    <div class="om-row"><span>🍶 Village Roots Sunflower Oil × ${qty}</span><span>₹${base}</span></div>
+    <div class="om-row"><span>GST (5%)</span><span>₹${gst}</span></div>
+    <div class="om-row"><span>Delivery</span><span style="color:var(--leaf);font-weight:700;">FREE</span></div>
+    <hr class="om-divider">
+    <div class="om-total"><span>Total Payable</span><span>₹${total}</span></div>`;
+  document.getElementById('place-total').textContent = total;
+}
+
+function placeOrder() {
+  const fname = document.getElementById('f-fname').value.trim();
+  const lname = document.getElementById('f-lname').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const addr = document.getElementById('f-addr').value.trim();
+  const city = document.getElementById('f-city').value.trim();
+  const state = document.getElementById('f-state').value.trim();
+  const pin = document.getElementById('f-pin').value.trim();
+  const pay = document.getElementById('f-pay').value;
+  const qty = parseInt(document.getElementById('f-qty').value) || 1;
+  const errEl = document.getElementById('co-error');
+
+  if (!fname || !lname || !phone || !addr || !city || !state || !pin || !pay) {
+    errEl.textContent = 'Please fill in all required fields marked with *.';
+    errEl.classList.remove('hidden');
+    errEl.scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  if (!/^\d{6}$/.test(pin)) {
+    errEl.textContent = 'PIN code must be exactly 6 digits.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  if (!/^[6-9]\d{9}$/.test(phone.replace(/\s|\+91/g,''))) {
+    errEl.textContent = 'Please enter a valid 10-digit Indian mobile number.';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const oid = 'VR-' + String(orders.length + 1).padStart(5, '0');
+  const total = cartTotal(qty);
+  const email = document.getElementById('f-email').value.trim();
+  const wa = document.getElementById('f-wa').value.trim() || phone;
+  const notes = document.getElementById('f-notes').value.trim();
+  const callTime = document.getElementById('f-time').value;
+
+  const order = {
+    id: oid,
+    name: fname + ' ' + lname,
+    phone, wa, email,
+    address: addr + ', ' + city + ', ' + state + ' - ' + pin,
+    city, state, pin,
+    qty, total,
+    base: PRICE_BASE * qty,
+    gst: total - PRICE_BASE * qty,
+    payment: pay,
+    callTime, notes,
+    items: `Village Roots Sunflower Oil × ${qty} (1L)`,
+    status: 'New',
+    date: new Date().toLocaleString('en-IN', {day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true})
+  };
+  orders.push(order);
+  localStorage.setItem('vr_orders', JSON.stringify(orders));
+
+  // Show success
+  document.getElementById('suc-oid').textContent = '#' + oid;
+  let notifParts = [];
+  if (email) notifParts.push(`📧 Confirmation details sent to <strong>${email}</strong>`);
+  notifParts.push(`📞 We'll call <strong>${phone}</strong> to confirm your order`);
+  if (wa !== phone) notifParts.push(`💬 WhatsApp updates will be sent to <strong>${wa}</strong>`);
+  document.getElementById('suc-notif-msg').innerHTML = notifParts.join('<br>');
+
+  // Reset form
+  cart.qty = 0;
+  updateCartUI();
+  ['f-fname','f-lname','f-phone','f-wa','f-email','f-addr','f-city','f-pin','f-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-state').value = 'Telangana';
+  document.getElementById('f-pay').value = '';
+  document.getElementById('f-qty').value = '1';
+
+  showPage('success');
+}
+
+// ============ TRACK ORDER ============
+function trackOrder() {
+  const raw = document.getElementById('track-inp').value.trim().toUpperCase().replace(/^#/,'');
+  const id = raw.startsWith('VR-') ? raw : 'VR-' + raw;
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const o = orders.find(x => x.id === id);
+  const res = document.getElementById('track-result');
+  if (!o) {
+    res.innerHTML = `<div class="track-error">❌ No order found for ID "<strong>${id}</strong>". Please check and try again.</div>`;
+    return;
+  }
+  const stages = ['New','Processing','Shipped','Delivered'];
+  const si = stages.indexOf(o.status);
+  const stageLabels = [
+    {label:'Order Placed', desc:'We received your order.'},
+    {label:'Processing', desc:'Your oil is being packed fresh.'},
+    {label:'Shipped', desc:'Your order is on the way!'},
+    {label:'Delivered', desc:'Delivered — enjoy your oil! 🌻'}
+  ];
+  const statusClass = {'New':'s-new','Processing':'s-processing','Shipped':'s-shipped','Delivered':'s-delivered','Cancelled':'s-cancelled'}[o.status] || 's-new';
+  const tlHTML = stageLabels.map((st, i) => {
+    const done = i < si;
+    const active = i === si;
+    const isLast = i === stageLabels.length - 1;
+    return `
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot ${done?'done':''} ${active?'active':''}"></div>
+          ${!isLast ? `<div class="tl-line ${done?'done':''}"></div>` : ''}
+        </div>
+        <div class="tl-content">
+          <div class="tl-label ${(!done&&!active)?'muted':''}">${st.label}</div>
+          <div class="tl-date">${active ? st.desc : (done ? '✓ Completed' : 'Pending')}</div>
+        </div>
+      </div>`;
+  }).join('');
+  res.innerHTML = `
+    <div class="track-card">
+      <div class="tc-header">
+        <div>
+          <div class="tc-id">Order #${o.id}</div>
+          <div class="tc-name">${o.name}</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;">${o.date}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="tc-total">₹${o.total}</div>
+          <div style="margin-top:6px;"><span class="status-badge ${statusClass}">${o.status}</span></div>
+        </div>
+      </div>
+      <div class="track-timeline">${tlHTML}</div>
+      <div class="track-items">
+        <strong>Items Ordered</strong>
+        ${o.items} · ${o.payment} · Free delivery
+      </div>
+    </div>`;
+}
+
+// ============ ADMIN ============
+const A_USER = 'admin', A_PASS = 'villageRoots@2024';
+function doLogin() {
+  const u = document.getElementById('al-user').value;
+  const p = document.getElementById('al-pass').value;
+  const err = document.getElementById('al-err');
+  if (u === A_USER && p === A_PASS) {
+    sessionStorage.setItem('vr_admin','1');
+    err.classList.add('hidden');
+    showPage('admin');
+  } else {
+    err.textContent = 'Incorrect username or password.';
+    err.classList.remove('hidden');
+  }
+}
+function doLogout() { sessionStorage.removeItem('vr_admin'); showPage('home'); }
+
+function renderAdmin() {
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const revenue = orders.reduce((s,o)=>s+o.total,0);
+  const newO = orders.filter(o=>o.status==='New').length;
+  const shipped = orders.filter(o=>o.status==='Shipped').length;
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="st-card"><div class="st-label">Total Orders</div><div class="st-val">${orders.length}</div></div>
+    <div class="st-card"><div class="st-label">New Orders</div><div class="st-val sun">${newO}</div></div>
+    <div class="st-card"><div class="st-label">Revenue</div><div class="st-val leaf">₹${revenue.toLocaleString('en-IN')}</div></div>
+    <div class="st-card"><div class="st-label">Shipped</div><div class="st-val">${shipped}</div></div>
+    <div class="st-card"><div class="st-label">Avg Order</div><div class="st-val">₹${orders.length?Math.round(revenue/orders.length):0}</div></div>
+  `;
+  renderTable();
+}
+
+function renderTable() {
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const filter = document.getElementById('admin-filter').value;
+  const search = document.getElementById('admin-search').value.toLowerCase();
+  let list = [...orders].reverse();
+  if (filter !== 'all') list = list.filter(o=>o.status===filter);
+  if (search) list = list.filter(o=>o.name.toLowerCase().includes(search)||o.phone.includes(search)||o.id.toLowerCase().includes(search));
+  const tbody = document.getElementById('admin-tbody');
+  const nodata = document.getElementById('admin-nodata');
+  if (!list.length) { tbody.innerHTML=''; nodata.classList.remove('hidden'); return; }
+  nodata.classList.add('hidden');
+  tbody.innerHTML = list.map(o=>`
+    <tr>
+      <td><strong style="font-family:monospace;color:var(--soil-mid)">#${o.id}</strong></td>
+      <td><strong>${o.name}</strong></td>
+      <td><a href="tel:${o.phone}" style="color:var(--sun-deep);text-decoration:none;font-weight:600;">${o.phone}</a></td>
+      <td><a href="https://wa.me/${(o.wa||o.phone).replace(/\D/g,'')}" target="_blank" style="color:var(--leaf);font-weight:600;">${o.wa||o.phone}</a></td>
+      <td style="font-size:0.75rem;">${o.email||'—'}</td>
+      <td class="td-items">${o.items}</td>
+      <td style="text-align:center;font-weight:700;">${o.qty}</td>
+      <td><strong>₹${o.total}</strong></td>
+      <td>${o.payment}</td>
+      <td class="td-addr">${o.city}, ${o.pin}</td>
+      <td class="td-addr">${o.address}</td>
+      <td style="font-size:0.72rem;color:var(--muted);white-space:nowrap;">${o.date}</td>
+      <td>
+        <select class="status-sel" onchange="updateStatus('${o.id}',this.value)">
+          ${['New','Processing','Shipped','Delivered','Cancelled'].map(s=>`<option value="${s}"${s===o.status?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="view-btn" onclick="viewOrder('${o.id}')">View</button></td>
+    </tr>`).join('');
+}
+
+function updateStatus(id, status) {
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const o = orders.find(x=>x.id===id);
+  if (o) { o.status=status; localStorage.setItem('vr_orders',JSON.stringify(orders)); }
+  renderAdmin();
+}
+
+function viewOrder(id) {
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  const o = orders.find(x=>x.id===id);
+  if (!o) return;
+  const statusClass = {'New':'s-new','Processing':'s-processing','Shipped':'s-shipped','Delivered':'s-delivered','Cancelled':'s-cancelled'}[o.status]||'s-new';
+  document.getElementById('modal-content').innerHTML = `
+    <div class="od-row"><span class="od-key">Order ID</span><span class="od-val"><strong style="font-family:monospace">#${o.id}</strong></span></div>
+    <div class="od-row"><span class="od-key">Status</span><span class="od-val"><span class="status-badge ${statusClass}">${o.status}</span></span></div>
+    <div class="od-row"><span class="od-key">Date</span><span class="od-val">${o.date}</span></div>
+    <div class="od-row"><span class="od-key">Customer</span><span class="od-val">${o.name}</span></div>
+    <div class="od-row"><span class="od-key">Phone</span><span class="od-val"><a href="tel:${o.phone}" style="color:var(--sun-deep)">${o.phone}</a></span></div>
+    <div class="od-row"><span class="od-key">WhatsApp</span><span class="od-val"><a href="https://wa.me/${(o.wa||o.phone).replace(/\D/g,'')}" target="_blank" style="color:var(--leaf)">${o.wa||o.phone}</a></span></div>
+    <div class="od-row"><span class="od-key">Email</span><span class="od-val">${o.email||'—'}</span></div>
+    <div class="od-row"><span class="od-key">Address</span><span class="od-val">${o.address}</span></div>
+    <div class="od-row"><span class="od-key">Items</span><span class="od-val">${o.items}</span></div>
+    <div class="od-row"><span class="od-key">Subtotal</span><span class="od-val">₹${o.base}</span></div>
+    <div class="od-row"><span class="od-key">GST (5%)</span><span class="od-val">₹${o.gst}</span></div>
+    <div class="od-row"><span class="od-key">Total Paid</span><span class="od-val"><strong>₹${o.total}</strong></span></div>
+    <div class="od-row"><span class="od-key">Payment</span><span class="od-val">${o.payment}</span></div>
+    <div class="od-row"><span class="od-key">Call Time</span><span class="od-val">${o.callTime||'Anytime'}</span></div>
+    <div class="od-row"><span class="od-key">Notes</span><span class="od-val">${o.notes||'—'}</span></div>`;
+  document.getElementById('order-modal').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('order-modal').classList.add('hidden'); }
+
+function exportCSV() {
+  const orders = JSON.parse(localStorage.getItem('vr_orders') || '[]');
+  if (!orders.length) { alert('No orders to export.'); return; }
+  const headers = ['Order ID','Name','Phone','WhatsApp','Email','Items','Qty','Total','Base','GST','Payment','City','PIN','Address','Date','Status','Notes'];
+  const rows = orders.map(o=>[o.id,o.name,o.phone,o.wa,o.email,`"${o.items}"`,o.qty,o.total,o.base,o.gst,o.payment,o.city,o.pin,`"${o.address}"`,o.date,o.status,`"${o.notes||''}"`]);
+  const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = 'village_roots_orders_'+Date.now()+'.csv';
+  a.click();
+}
+
+// ============ CHAT ============
+let chatOpen = false;
+const CHAT_QA = [
+  {q:'What is the price?', a:'Village Roots Sunflower Oil is ₹570 + 5% GST = <strong>₹600 per litre bottle</strong>. Delivery is completely FREE!'},
+  {q:'How to order?', a:'Simple! Click <strong>Add to Cart</strong> on our homepage, fill your address, and place the order. We accept Cash on Delivery!'},
+  {q:'Track my order', a:'Go to <strong>Track Order</strong> from the top menu. Enter your Order ID (e.g. VR-00001) to see live status.'},
+  {q:'Is COD available?', a:'Yes! <strong>Cash on Delivery</strong> is available. You pay only when the oil arrives at your door.'},
+  {q:'Delivery time?', a:'We deliver in <strong>1–3 business days</strong> depending on your location. We cover all of Telangana.'},
+  {q:'Contact number', a:'Call or WhatsApp us at <strong>9959601062</strong>. We are available 9 AM – 8 PM daily.'},
+];
+let chatInited = false;
+
+function initChat() {
+  if (chatInited) return;
+  chatInited = true;
+  addBotMsg('Hello! 👋 Welcome to <strong>Village Roots</strong>. How can I help you today?');
+  const qd = document.getElementById('chat-quick');
+  CHAT_QA.forEach(item=>{
+    const b = document.createElement('button');
+    b.className='qb'; b.textContent=item.q;
+    b.onclick=()=>{ addUserMsg(item.q); addBotMsg(item.a); };
+    qd.appendChild(b);
+  });
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chat-panel').classList.toggle('open', chatOpen);
+  document.getElementById('chat-fab').textContent = chatOpen ? '✕' : '💬';
+  if (chatOpen) initChat();
+}
+
+function addBotMsg(text) {
+  const d = document.createElement('div');
+  d.className='msg bot'; d.innerHTML=text;
+  document.getElementById('chat-msgs').appendChild(d);
+  d.scrollIntoView({behavior:'smooth'});
+}
+function addUserMsg(text) {
+  const d = document.createElement('div');
+  d.className='msg user'; d.textContent=text;
+  document.getElementById('chat-msgs').appendChild(d);
+  d.scrollIntoView({behavior:'smooth'});
+}
+function sendChat() {
+  const inp = document.getElementById('chat-inp');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  addUserMsg(msg);
+  inp.value='';
+  const ml = msg.toLowerCase();
+  const match = CHAT_QA.find(q=>ml.includes(q.q.toLowerCase().split(' ')[0])||ml.includes(q.q.toLowerCase().split(' ')[1]||''));
+  setTimeout(()=>{
+    if (match) addBotMsg(match.a);
+    else if (ml.includes('track')||ml.includes('order')) addBotMsg('Please go to the <strong>Track Order</strong> page from the top menu and enter your Order ID. Or call us at <strong>9959601062</strong>.');
+    else if (ml.includes('price')||ml.includes('cost')||ml.includes('₹')||ml.includes('rate')) addBotMsg('Our Sunflower Oil is priced at <strong>₹600 per litre</strong> (₹570 + 5% GST). Free delivery included!');
+    else if (ml.includes('hello')||ml.includes('hi')||ml.includes('hey')) addBotMsg('Hi there! 🌻 How can I help you with Village Roots Sunflower Oil today?');
+    else addBotMsg('Thanks for reaching out! For quick help, please call us at <strong>9959601062</strong> or WhatsApp us anytime. We\'re happy to help!');
+  }, 600);
+}
+
+// ============ PAGE ROUTER ============
+function showPage(name) {
+  if (name==='admin' && !sessionStorage.getItem('vr_admin')) { name='admin-login'; }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo(0,0);
+  if (name==='admin') renderAdmin();
+  if (name==='checkout') { if(cart.qty===0){cart.qty=1;updateCartUI();} updateCoSummary(); }
+}
+
+// ============ INIT ============
+updateCartUI();
+</script>
+</body>
+</html>
